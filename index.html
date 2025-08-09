@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Memories & Thanks – Raksha Bandhan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    @keyframes gradientBackground {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(-45deg, #fceabb, #f8b500, #ec3b66, #445a72);
+      background-size: 400% 400%;
+      animation: gradientBackground 20s ease infinite;
+      color: #23395d;
+      overflow-x: hidden;
+      user-select: none;
+    }
+    .container {
+      max-width: 780px;
+      margin: 3rem auto 4rem;
+      background: rgba(255,255,255,0.96);
+      border-radius: 26px;
+      box-shadow: 0 8px 32px rgba(80,30,30,0.09);
+      padding: 2.2rem 1.4rem 3.2rem;
+      animation: fadeIn 1.3s ease forwards;
+      position: relative;
+      overflow: hidden;
+      border: 6px solid transparent;
+    }
+
+    /* Decorative colourful border pops (confetti effect) */
+    .confetti {
+      pointer-events: none;
+    }
+    .confetti span {
+      position: absolute;
+      z-index: 1;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      opacity: 0.7;
+    }
+    /* Top */
+    .confetti .c1 {top:14px;left:24px;background:#ec3b66;}
+    .confetti .c2 {top:22px;right:32px;background:#f8b500;}
+    .confetti .c3 {top:8px;left:170px;background:#38a3a5;}
+    /* Bottom */
+    .confetti .c4 {bottom:28px;right:22px;background:#4361ee;}
+    .confetti .c5 {bottom:18px;left:32px;background:#ff715b;}
+    .confetti .c6 {bottom:10px;left:160px;background:#7ac7c4;}
+    /* Sides */
+    .confetti .c7 {top:48%;left:-8px;background:#ffdada;}
+    .confetti .c8 {top:60%;right:-8px;background:#f07167;}
+    .confetti .c9 {top:17%;right:-8px;background:#ffeaea;}
+    .confetti .c10 {bottom:24%;left:-8px;background:#fceabb;}
+    /* Slight animation */
+    .confetti span {
+      animation: pop 2.9s infinite alternate;
+    }
+    @keyframes pop {
+      from {transform: scale(1);}
+      to {transform: scale(1.3);}
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.98);}
+      to {opacity: 1;}
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    /* Thank You GIF */
+    .thankyou-gif {
+      display: block;
+      margin: 0 auto 1rem auto;
+      width: 150px; height: auto;
+      border-radius: 20px;
+      box-shadow: 0 2px 10px rgba(236, 59, 102, 0.08);
+      border: 2px solid #ffeaea;
+      background: #fff;
+    }
+    .header h1, .header h2 {
+      display: none;
+    }
+
+    .greeting {
+      font-size: 1.10rem;
+      background: #ffdada;
+      border-radius: 9px;
+      box-shadow: 0 2px 11px rgba(236,59,102,0.07);
+      padding: 1.2rem 1rem;
+      margin: 1rem 0 2.4rem 0;
+      animation: fadeIn 2s;
+      user-select: text;
+      text-align:center;
+    }
+
+    /* Slider container */
+    .slider {
+      position: relative;
+      max-width: 600px;
+      margin: 2rem auto 1rem;
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.12);
+      background: #fff;
+    }
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      width: 100%;
+    }
+    .slide {
+      min-width: 100%;
+      box-sizing: border-box;
+      cursor: pointer;
+      perspective: 1200px;
+      position: relative;
+      height: 300px;
+      z-index:2;
+    }
+    /* Card flip effect container */
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s ease;
+      border-radius: 14px;
+      box-shadow: 0 4px 24px rgba(60,20,60,0.08);
+      overflow: hidden;
+      user-select: none;
+      background: #fff;
+    }
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      user-select: none;
+    }
+    .card-front img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      transition: transform 0.7s ease;
+      display: block;
+    }
+    .slide:hover .card-front img {
+      transform: scale(1.05) rotate(-3deg);
+    }
+    .caption-front {
+      text-align: center;
+      color: #f8b500;
+      background: #fff7e6;
+      font-size: 1.1rem;
+      padding: 0.8rem 0.4rem;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      font-style: italic;
+    }
+    .card-back {
+      background: #ec3b66;
+      color: white;
+      transform: rotateY(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    /* Navigation Buttons */
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #fff;
+      background: linear-gradient(145deg, #ec3b66, #f07167);
+      border: none;
+      font-size: 2.4rem;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      z-index: 10;
+      outline: none;
+      box-shadow: 0 4px 8px rgba(236,59,102,0.5), inset 0 -3px 5px rgba(255,255,255,0.3);
+      transition: background 0.25s, transform .2s;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .prev:hover, .next:hover {
+      background: #f8b500;
+      color: #333;
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 6px 12px rgba(248,181,0,.8), inset 0 -3px 5px rgba(255,255,255,0.6);
+    }
+    .prev { left: 12px; }
+    .next { right: 12px; }
+
+    /* Dots */
+    .dots {
+      text-align: center;
+      margin-top: 1.2rem;
+      user-select: none;
+      z-index:3;
+      position:relative;
+    }
+    .dot {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      margin: 0 8px;
+      background: #f8b500cc;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background .3s, transform .3s;
+      box-shadow: 0 1px 4px rgba(255,213,0,0.7);
+    }
+    .dot.active {
+      background: #ec3b66;
+      box-shadow: 0 2px 8px rgba(236,59,102,0.92), 0 0 10px #ec3b66bb;
+    }
+    .dot:hover {
+      transform: scale(1.3) translateY(-3px);
+      background: #f8b500ff;
+      box-shadow: 0 3px 10px rgba(248,181,0,1);
+    }
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      user-select: none;
+    }
+    #lightbox img {
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(230,59,102,0.7);
+    }
+    #lightbox .close-btn {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      background: #ec3b66;
+      color: white;
+      font-size: 2.4rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(236,59,102,0.6);
+      transition: background 0.22s;
+    }
+    #lightbox .close-btn:hover {
+      background: #f8b500;
+      color: #333;
+    }
+    .footer {
+      text-align: center;
+      color: #bbb;
+      font-size: 1.03rem;
+      margin-top: 3rem;
+      user-select: none;
+    }
+    @media (max-width: 650px){
+      .container{max-width:98vw;}
+      .slider{max-width:96vw;}
+      .slide{height:260px;}
+      .card-front img{height:220px;}
+      .caption-front{font-size:1rem;}
+      .prev, .next{width:40px;height:40px;font-size:1.7rem;}
+      .thankyou-gif{width:100px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" aria-label="Raksha Bandhan memories and greetings page">
+    <!-- Decorative confetti at borders -->
+    <div class="confetti">
+      <span class="c1"></span><span class="c2"></span><span class="c3"></span>
+      <span class="c4"></span><span class="c5"></span><span class="c6"></span>
+      <span class="c7"></span><span class="c8"></span>
+      <span class="c9"></span><span class="c10"></span>
+    </div>
+    <div class="header">
+      <!-- Thank You GIF (change to your preferred GIF URL!) -->
+      <img src="https://www.gifcen.com/wp-content/uploads/2021/05/thank-you-gif-2.gif" alt="Thank You!" class="thankyou-gif" />
+      <!-- <h1>Thank You, Sister ♥️</h1>
+      <h2>Happy Raksha Bandhan!</h2> -->
+    </div>
+    <div class="greeting">
+      This Raksha Bandhan, I want to thank you for being my greatest support,<br>
+      source of laughter, and co-coder of life's adventures.<br>
+      Click a memory card to flip it, or the image to view larger!
+    </div>
+    <div class="slider" aria-label="Memories image slider">
+      <div class="slides" id="slides"></div>
+      <button class="prev" id="prevBtn" aria-label="Previous memory">&#x276E;</button>
+      <button class="next" id="nextBtn" aria-label="Next memory">&#x276F;</button>
+    </div>
+    <div class="dots" id="dots" aria-label="Memory slide navigation dots"></div>
+    <div class="footer">Made with 💻 by your B.Tech CSE brother</div>
+  </div>
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged memory image">
+    <button class="close-btn" aria-label="Close lightbox">&times;</button>
+    <img src="" alt="Enlarged memory" />
+  </div>
+  <script>
+    // Your memory slides data; update paths to your actual local images accordingly
+    const slidesData = [
+      { src: "w.jpg", caption: 'Our childhood fun moments', backText: 'Remembering all the laughter and games we shared as kids.' },
+      { src: "p.jpg", caption: 'College celebration together', backText: 'Those victorious moments after tough exams and projects!' },
+      { src:"e.jpg", caption: 'Family trip snapshot', backText: 'Exploring new places with family, making lifelong memories.' },
+      { src: "q.jpg", caption: 'Raksha Bandhan last year', backText: 'Celebrating the bond that keeps us close every year.' }
+    ];
+    const slidesContainer = document.getElementById('slides');
+    const dotsContainer = document.getElementById('dots');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let currentIndex = 0;
+    // Dynamically create slides and cards
+    slidesData.forEach((slide, index) => {
+      const slideDiv = document.createElement('div');
+      slideDiv.classList.add('slide');
+      if (index === 0) slideDiv.classList.add('active');
+      const cardDiv = document.createElement('div'); cardDiv.classList.add('card');
+      // Front side
+      const cardFront = document.createElement('div');
+      cardFront.classList.add('card-front');
+      cardFront.setAttribute('aria-label', slide.caption);
+      const img = document.createElement('img');
+      img.src = slide.src; img.alt = slide.caption; img.tabIndex = 0;
+      const caption = document.createElement('div');
+      caption.className = 'caption-front'; caption.textContent = slide.caption;
+      cardFront.appendChild(img); cardFront.appendChild(caption);
+      // Back side
+      const cardBack = document.createElement('div');
+      cardBack.classList.add('card-back'); cardBack.textContent = slide.backText;
+      cardDiv.appendChild(cardFront); cardDiv.appendChild(cardBack);
+      slideDiv.appendChild(cardDiv); slidesContainer.appendChild(slideDiv);
+      // Card flip toggle
+      cardDiv.addEventListener('click', () => {cardDiv.classList.toggle('flipped');});
+      // Lightbox open on image click (prevent flip)
+      img.addEventListener('click', (e) => {
+        e.stopPropagation(); openLightbox(slide.src, slide.caption);
+      });
+      // Keyboard accessibility for lightbox opening
+      img.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault(); openLightbox(slide.src, slide.caption);
+        }
+      });
+    });
+    // Create dots for navigation
+    slidesData.forEach((_, idx) => {
+      const dot = document.createElement('span');
+      dot.classList.add('dot');
+      if(idx === 0) dot.classList.add('active');
+      dot.setAttribute('role', 'button');
+      dot.setAttribute('tabindex', 0);
+      dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+      dot.dataset.index = idx; dotsContainer.appendChild(dot);
+      dot.addEventListener('click', () => showSlide(idx));
+      dot.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault(); showSlide(idx);}
+      });
+    });
+    const slides = document.querySelectorAll('.slide');
+    function showSlide(index) {
+      if(index < 0) index = slides.length - 1;
+      if(index >= slides.length) index = 0;
+      slides[currentIndex].classList.remove('active');
+      const card = slides[currentIndex].querySelector('.card');
+      if(card.classList.contains('flipped')) card.classList.remove('flipped');
+      dotsContainer.children[currentIndex].classList.remove('active');
+      currentIndex = index;
+      slides[currentIndex].classList.add('active');
+      dotsContainer.children[currentIndex].classList.add('active');
+    }
+    prevBtn.onclick = () => showSlide(currentIndex - 1);
+    nextBtn.onclick = () => showSlide(currentIndex + 1);
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if(document.activeElement.tagName.toLowerCase() === 'input') return;
+      switch(e.key) {
+        case 'ArrowLeft': showSlide(currentIndex - 1); break;
+        case 'ArrowRight': showSlide(currentIndex + 1); break;
+        case 'Escape': closeLightbox(); break;
+      }
+    });
+    // Lightbox functionality
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    const closeBtn = lightbox.querySelector('.close-btn');
+    function openLightbox(src, alt) {
+      lightbox.style.display = 'flex';
+      lightboxImg.src = src;
+      lightboxImg.alt = alt;
+    }
+    function closeLightbox() {
+      lightbox.style.display = 'none'; lightboxImg.src = '';
+    }
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if(e.target === lightbox) closeLightbox();
+    });
+  </script>
+</body>
+</html>
